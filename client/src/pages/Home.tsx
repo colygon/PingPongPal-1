@@ -92,10 +92,10 @@ export default function Home() {
         <nav className="relative z-10 container mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-gradient-to-br from-neon-orange to-electric-blue rounded-xl flex items-center justify-center animate-float">
-              <i className="fas fa-table-tennis text-white text-xl"></i>
+              <i className="fas fa-building text-white text-xl"></i>
             </div>
             <h1 className="font-orbitron font-bold text-2xl bg-gradient-to-r from-neon-orange via-electric-blue to-neon-green bg-clip-text text-transparent">
-              PingPong Arena
+              MeetSpace Pro
             </h1>
           </div>
           
@@ -107,7 +107,7 @@ export default function Home() {
                 data-testid="nav-leaderboard"
                 onClick={() => window.location.href = '/leaderboard'}
               >
-                <Trophy className="mr-2 h-4 w-4" />Rankings
+                <Trophy className="mr-2 h-4 w-4" />Leaderboard
               </Button>
               <Button 
                 variant="ghost" 
@@ -158,15 +158,15 @@ export default function Home() {
               <Calendar className="h-8 w-8" />
             </div>
             <h3 className="font-orbitron font-bold text-lg mb-2 text-neon-orange animate-pulse-neon">Quick Book</h3>
-            <p className="text-gray-300 text-sm">Reserve table now</p>
+            <p className="text-gray-300 text-sm">Reserve room now</p>
           </div>
           
           <div className="card-3d glass-effect rounded-2xl p-6 text-center hover:animate-glow cursor-pointer transition-all duration-300" data-testid="challenge-card">
             <div className="w-16 h-16 bg-gradient-to-br from-cyber-purple to-neon-green rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
-              <i className="fas fa-sword-cross"></i>
+              <i className="fas fa-envelope"></i>
             </div>
-            <h3 className="font-orbitron font-bold text-lg mb-2 text-cyber-purple animate-pulse-neon">Challenge</h3>
-            <p className="text-gray-300 text-sm">Battle a player</p>
+            <h3 className="font-orbitron font-bold text-lg mb-2 text-cyber-purple animate-pulse-neon">Invite</h3>
+            <p className="text-gray-300 text-sm">Invite someone</p>
           </div>
           
           <div className="card-3d glass-effect rounded-2xl p-6 text-center hover:animate-glow cursor-pointer transition-all duration-300" data-testid="find-partner-card">
@@ -174,7 +174,7 @@ export default function Home() {
               <Users className="h-8 w-8" />
             </div>
             <h3 className="font-orbitron font-bold text-lg mb-2 text-neon-green animate-pulse-neon">Find Partner</h3>
-            <p className="text-gray-300 text-sm">Doubles match</p>
+            <p className="text-gray-300 text-sm">Share a room</p>
           </div>
           
           <div className="card-3d glass-effect rounded-2xl p-6 text-center hover:animate-glow cursor-pointer transition-all duration-300" data-testid="scan-qr-card">
@@ -182,7 +182,7 @@ export default function Home() {
               <i className="fas fa-qrcode"></i>
             </div>
             <h3 className="font-orbitron font-bold text-lg mb-2 text-electric-blue animate-pulse-neon">Scan QR</h3>
-            <p className="text-gray-300 text-sm">Table-side booking</p>
+            <p className="text-gray-300 text-sm">Room-side booking</p>
           </div>
         </section>
 
@@ -199,7 +199,7 @@ export default function Home() {
             <div className="neon-border rounded-2xl p-6 glass-effect">
               <h2 className="font-orbitron font-bold text-xl mb-6 bg-gradient-to-r from-neon-green to-electric-blue bg-clip-text text-transparent">
                 <Trophy className="inline mr-3 h-6 w-6" />
-                Top Players
+                Top Users
               </h2>
               
               <div className="space-y-3">
@@ -210,13 +210,13 @@ export default function Home() {
                     </div>
                     <div className="ml-3 flex-1">
                       <div className="font-semibold text-neon-orange">{player.firstName || player.email}</div>
-                      <div className="text-xs text-gray-400">{player.wins}W • {player.losses}L • {player.points}pts</div>
+                      <div className="text-xs text-gray-400">{player.totalBookings || 0} bookings • {player.sharedBookings || 0} shared • {player.points}pts</div>
                     </div>
                     <div className="text-right">
                       <div className="text-lg font-orbitron font-bold text-neon-green">
-                        {player.gamesPlayed > 0 ? Math.round((player.wins / player.gamesPlayed) * 100) : 0}%
+                        {player.totalBookings > 0 ? Math.round((player.sharedBookings / player.totalBookings) * 100) : 0}%
                       </div>
-                      <div className="text-xs text-gray-400">Win Rate</div>
+                      <div className="text-xs text-gray-400">Share Rate</div>
                     </div>
                   </div>
                 ))}
@@ -240,7 +240,7 @@ export default function Home() {
         {/* Recent Matches */}
         <section className="neon-border rounded-2xl p-6 glass-effect">
           <h2 className="font-orbitron font-bold text-2xl mb-6 bg-gradient-to-r from-neon-green to-cyber-purple bg-clip-text text-transparent">
-            <i className="fas fa-history mr-3"></i>Recent Matches
+            <i className="fas fa-history mr-3"></i>Recent Meetings
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -251,19 +251,19 @@ export default function Home() {
                     {new Date(match.createdAt).toLocaleDateString()}
                   </span>
                   <span className="px-2 py-1 rounded-full bg-neon-green/20 text-neon-green text-xs font-semibold">
-                    {match.gameType}
+                    {match.gameType === 'single' ? 'Solo' : 'Shared'}
                   </span>
                 </div>
                 
                 <div className="flex items-center justify-between">
                   <div className="text-center">
-                    <div className="font-semibold text-neon-orange">Winner</div>
-                    <div className="text-2xl font-orbitron font-bold text-neon-green">{match.winnerScore}</div>
+                    <div className="font-semibold text-neon-orange">Organizer</div>
+                    <div className="text-2xl font-orbitron font-bold text-neon-green">{match.winnerScore || 1}</div>
                   </div>
-                  <div className="text-gray-500 font-orbitron text-xl">VS</div>
+                  <div className="text-gray-500 font-orbitron text-xl">&</div>
                   <div className="text-center">
-                    <div className="font-semibold text-gray-300">Loser</div>
-                    <div className="text-2xl font-orbitron font-bold text-gray-400">{match.loserScore}</div>
+                    <div className="font-semibold text-gray-300">Attendees</div>
+                    <div className="text-2xl font-orbitron font-bold text-gray-400">{match.loserScore || 0}</div>
                   </div>
                 </div>
                 

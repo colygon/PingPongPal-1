@@ -11,10 +11,10 @@ export default function Landing() {
         <nav className="relative z-10 container mx-auto px-4 py-6 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-gradient-to-br from-neon-orange to-electric-blue rounded-xl flex items-center justify-center animate-float">
-              <i className="fas fa-table-tennis text-white text-xl"></i>
+              <i className="fas fa-building text-white text-xl"></i>
             </div>
             <h1 className="font-orbitron font-bold text-2xl bg-gradient-to-r from-neon-orange via-electric-blue to-neon-green bg-clip-text text-transparent">
-              PingPong Arena
+              MeetSpace Pro
             </h1>
           </div>
           
@@ -32,11 +32,11 @@ export default function Landing() {
         {/* Hero Section */}
         <section className="text-center mb-20">
           <h2 className="font-orbitron font-bold text-5xl md:text-7xl mb-6 glow-text text-electric-blue">
-            BOOK • PLAY • COMPETE
+            BOOK • MEET • COLLABORATE
           </h2>
           <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            The ultimate retro-styled ping-pong booking and tournament management system. 
-            Challenge players, climb the leaderboard, and dominate the arena!
+            The ultimate meeting room booking and collaboration system. 
+            Book solo or share rooms, earn points for collaboration, and boost productivity!
           </p>
           <Button
             onClick={() => window.location.href = '/api/login'}
@@ -44,7 +44,7 @@ export default function Landing() {
             data-testid="hero-login-button"
           >
             <Zap className="mr-3 h-6 w-6" />
-            START PLAYING NOW
+            START BOOKING NOW
           </Button>
         </section>
 
@@ -56,7 +56,7 @@ export default function Landing() {
                 <Calendar className="h-8 w-8 text-white" />
               </div>
               <h3 className="font-orbitron font-bold text-xl text-neon-orange mb-2">Quick Booking</h3>
-              <p className="text-gray-300">Reserve tables instantly with QR code scanning or manual booking</p>
+              <p className="text-gray-300">Reserve meeting rooms instantly with QR code scanning or manual booking</p>
             </CardContent>
           </Card>
 
@@ -65,8 +65,8 @@ export default function Landing() {
               <div className="w-16 h-16 bg-gradient-to-br from-electric-blue to-cyber-purple rounded-full mx-auto mb-4 flex items-center justify-center">
                 <Users className="h-8 w-8 text-white" />
               </div>
-              <h3 className="font-orbitron font-bold text-xl text-electric-blue mb-2">Player Challenges</h3>
-              <p className="text-gray-300">Challenge opponents or find partners for epic doubles matches</p>
+              <h3 className="font-orbitron font-bold text-xl text-electric-blue mb-2">Room Sharing</h3>
+              <p className="text-gray-300">Share meeting rooms with colleagues and earn bonus points for collaboration</p>
             </CardContent>
           </Card>
 

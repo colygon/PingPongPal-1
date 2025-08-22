@@ -13,9 +13,9 @@ export default function QRCodeScanner() {
   const [isScanning, setIsScanning] = useState(false);
   const [scannedData, setScannedData] = useState<string>("");
 
-  // Fetch QR code for table booking
+  // Fetch QR code for room booking
   const { data: qrCodeData, refetch: refetchQRCode, isLoading: qrLoading } = useQuery({
-    queryKey: ['/api/qr-code/table'],
+    queryKey: ['/api/qr-code/room'],
     retry: false,
   });
 
@@ -25,13 +25,13 @@ export default function QRCodeScanner() {
     
     // Simulate QR code scanning
     setTimeout(() => {
-      const mockQRData = `ping-pong-table:${Date.now()}`;
+      const mockQRData = `meeting-room:${Date.now()}`;
       setScannedData(mockQRData);
       setIsScanning(false);
       
       toast({
         title: "QR Code Scanned! 📱",
-        description: "Table identified. You can now book this table.",
+        description: "Room identified. You can now book this room.",
         variant: "default",
       });
     }, 2000);
@@ -44,7 +44,7 @@ export default function QRCodeScanner() {
       const endTime = new Date(now.getTime() + 60 * 60 * 1000); // 1 hour from now
       
       await apiRequest('POST', '/api/bookings', {
-        gameType: 'singles',
+        gameType: 'single',
         startTime: now.toISOString(),
         endTime: endTime.toISOString(),
         partnerId: null,
@@ -53,8 +53,8 @@ export default function QRCodeScanner() {
     },
     onSuccess: () => {
       toast({
-        title: "Quick Booking Successful! 🏓",
-        description: "Table booked for 1 hour. You earned 1 point!",
+        title: "Quick Booking Successful! 🏢",
+        description: "Room booked for 1 hour. You earned 1 point!",
         variant: "default",
       });
       queryClient.invalidateQueries({ queryKey: ['/api/bookings'] });
@@ -75,7 +75,7 @@ export default function QRCodeScanner() {
       }
       toast({
         title: "Quick Booking Failed",
-        description: error.message || "Failed to book table",
+        description: error.message || "Failed to book room",
         variant: "destructive",
       });
     },
@@ -85,7 +85,7 @@ export default function QRCodeScanner() {
     if (!scannedData) {
       toast({
         title: "Scan QR Code First",
-        description: "Please scan the table's QR code before booking",
+        description: "Please scan the room's QR code before booking",
         variant: "destructive",
       });
       return;
@@ -101,7 +101,7 @@ export default function QRCodeScanner() {
         <CardHeader>
           <CardTitle className="font-orbitron text-xl text-electric-blue">
             <QrCode className="inline mr-2 h-5 w-5" />
-            Table QR Code
+            Room QR Code
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -112,7 +112,7 @@ export default function QRCodeScanner() {
             ) : qrCodeData?.qrCode ? (
               <img 
                 src={qrCodeData.qrCode} 
-                alt="Table QR Code" 
+                alt="Room QR Code" 
                 className="w-28 h-28 rounded-lg"
               />
             ) : (
@@ -122,7 +122,7 @@ export default function QRCodeScanner() {
             )}
           </div>
           
-          <p className="text-sm text-gray-300 mb-4">Scan to book this table</p>
+          <p className="text-sm text-gray-300 mb-4">Scan to book this room</p>
           
           <div className="space-y-2">
             <Button

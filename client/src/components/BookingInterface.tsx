@@ -11,7 +11,7 @@ import { Calendar, Users, User, Clock } from "lucide-react";
 export default function BookingInterface() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [selectedGameType, setSelectedGameType] = useState<'singles' | 'doubles'>('singles');
+  const [selectedGameType, setSelectedGameType] = useState<'single' | 'shared'>('single');
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>('');
 
   // Generate time slots for today and tomorrow
@@ -61,7 +61,7 @@ export default function BookingInterface() {
     onSuccess: () => {
       toast({
         title: "Booking Successful!",
-        description: "Table reserved successfully. You earned 1 point!",
+        description: "Room reserved successfully. You earned 1 point!",
         variant: "default",
       });
       queryClient.invalidateQueries({ queryKey: ['/api/bookings'] });
@@ -120,39 +120,39 @@ export default function BookingInterface() {
       <CardHeader>
         <CardTitle className="font-orbitron text-2xl bg-gradient-to-r from-neon-orange to-electric-blue bg-clip-text text-transparent">
           <Calendar className="inline mr-3 h-6 w-6" />
-          Book Your Game
+          Book Your Room
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Game Type Selection */}
         <div>
-          <h3 className="font-semibold text-lg mb-4 text-neon-green">Game Type</h3>
+          <h3 className="font-semibold text-lg mb-4 text-neon-green">Room Type</h3>
           <div className="grid grid-cols-2 gap-4">
             <Button
-              variant={selectedGameType === 'singles' ? 'default' : 'outline'}
+              variant={selectedGameType === 'single' ? 'default' : 'outline'}
               className={`p-4 h-auto flex flex-col space-y-2 transition-all duration-300 ${
-                selectedGameType === 'singles' 
+                selectedGameType === 'single' 
                   ? 'bg-neon-orange/20 border-neon-orange text-neon-orange hover:bg-neon-orange/30' 
                   : 'border-gray-600 hover:border-neon-orange hover:text-neon-orange'
               }`}
-              onClick={() => setSelectedGameType('singles')}
-              data-testid="game-type-singles"
+              onClick={() => setSelectedGameType('single')}
+              data-testid="room-type-single"
             >
               <User className="h-8 w-8" />
-              <span className="font-orbitron font-semibold">Singles</span>
+              <span className="font-orbitron font-semibold">Single</span>
             </Button>
             <Button
-              variant={selectedGameType === 'doubles' ? 'default' : 'outline'}
+              variant={selectedGameType === 'shared' ? 'default' : 'outline'}
               className={`p-4 h-auto flex flex-col space-y-2 transition-all duration-300 ${
-                selectedGameType === 'doubles' 
+                selectedGameType === 'shared' 
                   ? 'bg-electric-blue/20 border-electric-blue text-electric-blue hover:bg-electric-blue/30' 
                   : 'border-gray-600 hover:border-electric-blue hover:text-electric-blue'
               }`}
-              onClick={() => setSelectedGameType('doubles')}
-              data-testid="game-type-doubles"
+              onClick={() => setSelectedGameType('shared')}
+              data-testid="room-type-shared"
             >
               <Users className="h-8 w-8" />
-              <span className="font-orbitron font-semibold">Doubles</span>
+              <span className="font-orbitron font-semibold">Shared</span>
             </Button>
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function BookingInterface() {
           onClick={handleBooking}
           disabled={!selectedTimeSlot || createBookingMutation.isPending}
           className="w-full py-4 rounded-xl bg-gradient-to-r from-neon-orange via-electric-blue to-neon-green hover:scale-105 transition-transform duration-300 font-orbitron font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-          data-testid="book-table-button"
+          data-testid="book-room-button"
         >
           {createBookingMutation.isPending ? (
             <div className="flex items-center space-x-2">
@@ -234,15 +234,15 @@ export default function BookingInterface() {
           ) : (
             <>
               <i className="fas fa-rocket mr-2"></i>
-              BOOK TABLE (+1 Point)
+              BOOK ROOM (+1 Point)
             </>
           )}
         </Button>
 
         {/* Info Text */}
         <div className="text-center text-sm text-gray-400 space-y-1">
-          <p>🏓 Earn 1 point for booking a table</p>
-          <p>⚡ Earn bonus points for winning matches</p>
+          <p>🏢 Earn 1 point for booking a room</p>
+          <p>⚡ Earn bonus points for sharing rooms</p>
           <p>🚫 Event blocks override bookings</p>
         </div>
       </CardContent>

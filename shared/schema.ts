@@ -32,17 +32,17 @@ export const users = pgTable("users", {
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
   points: integer("points").default(0),
-  wins: integer("wins").default(0),
-  losses: integer("losses").default(0),
-  gamesPlayed: integer("games_played").default(0),
-  winStreak: integer("win_streak").default(0),
-  bestScore: varchar("best_score").default("0-0"),
+  totalBookings: integer("total_bookings").default(0),
+  sharedBookings: integer("shared_bookings").default(0),
+  meetingsOrganized: integer("meetings_organized").default(0),
+  meetingsAttended: integer("meetings_attended").default(0),
+  sharingStreak: integer("sharing_streak").default(0),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Game types enum
-export const gameTypeEnum = pgEnum('game_type', ['singles', 'doubles']);
+// Room booking types enum (keeping game_type for compatibility)
+export const gameTypeEnum = pgEnum('game_type', ['single', 'shared']);
 
 // Match status enum
 export const matchStatusEnum = pgEnum('match_status', ['pending', 'approved', 'disputed', 'cancelled']);
@@ -50,7 +50,7 @@ export const matchStatusEnum = pgEnum('match_status', ['pending', 'approved', 'd
 // Booking status enum
 export const bookingStatusEnum = pgEnum('booking_status', ['active', 'completed', 'cancelled']);
 
-// Table bookings
+// Meeting room bookings
 export const bookings = pgTable("bookings", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").notNull().references(() => users.id),
@@ -59,29 +59,29 @@ export const bookings = pgTable("bookings", {
   endTime: timestamp("end_time").notNull(),
   status: bookingStatusEnum("status").default('active'),
   partnerId: varchar("partner_id").references(() => users.id),
-  opponents: text("opponents").array(), // For doubles matches
+  opponents: text("opponents").array(), // For shared rooms
   qrCode: varchar("qr_code"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Matches/Games
+// Meeting/Collaboration records
 export const matches = pgTable("matches", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   bookingId: varchar("booking_id").references(() => bookings.id),
   gameType: gameTypeEnum("game_type").notNull(),
   winnerId: varchar("winner_id").notNull().references(() => users.id),
-  loserId: varchar("loser_id").notNull().references(() => users.id),
-  winnerScore: integer("winner_score").notNull(),
-  loserScore: integer("loser_score").notNull(),
+  loserId: varchar("loser_id").references(() => users.id),
+  winnerScore: integer("winner_score").notNull().default(0),
+  loserScore: integer("loser_score").notNull().default(0),
   pointsAwarded: integer("points_awarded").default(0),
   status: matchStatusEnum("status").default('pending'),
-  winnerPartnerId: varchar("winner_partner_id").references(() => users.id), // For doubles
-  loserPartnerId: varchar("loser_partner_id").references(() => users.id), // For doubles
+  winnerPartnerId: varchar("winner_partner_id").references(() => users.id), // For shared rooms
+  loserPartnerId: varchar("loser_partner_id").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow(),
   approvedAt: timestamp("approved_at"),
 });
 
-// Player challenges
+// Meeting invitations
 export const challenges = pgTable("challenges", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   challengerId: varchar("challenger_id").notNull().references(() => users.id),
@@ -93,11 +93,11 @@ export const challenges = pgTable("challenges", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Partner requests for doubles
+// Room sharing requests
 export const partnerRequests = pgTable("partner_requests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   requesterId: varchar("requester_id").notNull().references(() => users.id),
-  gameType: gameTypeEnum("game_type").default('doubles'),
+  gameType: gameTypeEnum("game_type").default('shared'),
   message: text("message"),
   isActive: boolean("is_active").default(true),
   preferredTime: timestamp("preferred_time"),
@@ -185,11 +185,11 @@ export const partnerRequestsRelations = relations(partnerRequests, ({ one }) => 
 export const insertUserSchema = createInsertSchema(users).omit({
   id: true,
   points: true,
-  wins: true,
-  losses: true,
-  gamesPlayed: true,
-  winStreak: true,
-  bestScore: true,
+  totalBookings: true,
+  sharedBookings: true,
+  meetingsOrganized: true,
+  meetingsAttended: true,
+  sharingStreak: true,
   createdAt: true,
   updatedAt: true,
 });

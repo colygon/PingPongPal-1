@@ -15,20 +15,20 @@ export default function PlayerChallenge() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const { user } = useAuth();
-  const [showChallengeForm, setShowChallengeForm] = useState(false);
+  const [showInviteForm, setShowInviteForm] = useState(false);
   const [showPartnerForm, setShowPartnerForm] = useState(false);
-  const [challengeMessage, setChallengeMessage] = useState("");
+  const [inviteMessage, setInviteMessage] = useState("");
   const [partnerMessage, setPartnerMessage] = useState("");
 
-  // Fetch available players (mock leaderboard for challenge targets)
-  const { data: availablePlayers } = useQuery({
+  // Fetch available users (mock leaderboard for invitation targets)
+  const { data: availableUsers } = useQuery({
     queryKey: ['/api/leaderboard', { limit: 20 }],
     retry: false,
   });
 
-  // Fetch user's challenges
-  const { data: userChallenges, refetch: refetchChallenges } = useQuery({
-    queryKey: ['/api/challenges/user'],
+  // Fetch user's invitations
+  const { data: userInvitations, refetch: refetchInvitations } = useQuery({
+    queryKey: ['/api/invitations/user'],
     retry: false,
   });
 
@@ -38,20 +38,20 @@ export default function PlayerChallenge() {
     retry: false,
   });
 
-  // Create challenge mutation
-  const createChallengeMutation = useMutation({
-    mutationFn: async (challengeData: any) => {
-      await apiRequest('POST', '/api/challenges', challengeData);
+  // Create invitation mutation
+  const createInvitationMutation = useMutation({
+    mutationFn: async (inviteData: any) => {
+      await apiRequest('POST', '/api/invitations', inviteData);
     },
     onSuccess: () => {
       toast({
-        title: "Challenge Sent! ⚔️",
-        description: "Your challenge has been sent to the player.",
+        title: "Invitation Sent! 📧",
+        description: "Your meeting invitation has been sent.",
         variant: "default",
       });
-      refetchChallenges();
-      setShowChallengeForm(false);
-      setChallengeMessage("");
+      refetchInvitations();
+      setShowInviteForm(false);
+      setInviteMessage("");
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -66,8 +66,8 @@ export default function PlayerChallenge() {
         return;
       }
       toast({
-        title: "Challenge Failed",
-        description: error.message || "Failed to send challenge",
+        title: "Invitation Failed",
+        description: error.message || "Failed to send invitation",
         variant: "destructive",
       });
     },
@@ -80,8 +80,8 @@ export default function PlayerChallenge() {
     },
     onSuccess: () => {
       toast({
-        title: "Partner Request Posted! 🤝",
-        description: "Your partner request is now visible to other players.",
+        title: "Room Sharing Request Posted! 🤝",
+        description: "Your room sharing request is now visible to other users.",
         variant: "default",
       });
       refetchPartnerRequests();
@@ -101,8 +101,8 @@ export default function PlayerChallenge() {
         return;
       }
       toast({
-        title: "Partner Request Failed",
-        description: error.message || "Failed to create partner request",
+        title: "Room Sharing Request Failed",
+        description: error.message || "Failed to create room sharing request",
         variant: "destructive",
       });
     },
@@ -119,7 +119,7 @@ export default function PlayerChallenge() {
         description: "Your response has been recorded.",
         variant: "default",
       });
-      refetchChallenges();
+      refetchInvitations();
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -141,45 +141,78 @@ export default function PlayerChallenge() {
     },
   });
 
-  const handleChallengePlayer = (playerId: string) => {
-    if (!user || playerId === user.id) return;
+  const handleInviteUser = (userId: string) => {
+    if (!user || userId === user.id) return;
     
-    createChallengeMutation.mutate({
-      challengedId: playerId,
-      gameType: 'singles',
-      message: challengeMessage,
+    createInvitationMutation.mutate({
+      invitedId: userId,
+      roomType: 'single',
+      message: inviteMessage,
     });
   };
 
   const handleCreatePartnerRequest = () => {
     createPartnerRequestMutation.mutate({
-      gameType: 'doubles',
+      roomType: 'shared',
       message: partnerMessage,
     });
   };
 
-  const handleChallengeResponse = (challengeId: string, status: 'accepted' | 'declined') => {
-    respondToChallengeMutation.mutate({ challengeId, status });
+  const handleInvitationResponse = (invitationId: string, status: 'accepted' | 'declined') => {
+    respondToInvitationMutation.mutate({ invitationId, status });
   };
+
+  // Respond to invitation mutation
+  const respondToInvitationMutation = useMutation({
+    mutationFn: async ({ invitationId, status }: { invitationId: string; status: string }) => {
+      await apiRequest('POST', `/api/invitations/${invitationId}/respond`, { status });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Response Sent! 📤",
+        description: "Your response has been recorded.",
+        variant: "default",
+      });
+      refetchInvitations();
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Response Failed",
+        description: error.message || "Failed to respond to invitation",
+        variant: "destructive",
+      });
+    },
+  });
 
   return (
     <Card className="neon-border glass-effect">
       <CardHeader>
         <CardTitle className="font-orbitron text-2xl bg-gradient-to-r from-cyber-purple to-neon-green bg-clip-text text-transparent">
-          <Swords className="inline mr-3 h-6 w-6" />
-          Player Challenges
+          <Users className="inline mr-3 h-6 w-6" />
+          Meeting Invitations
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {/* Quick Actions */}
         <div className="grid grid-cols-2 gap-4">
           <Button
-            onClick={() => setShowChallengeForm(!showChallengeForm)}
+            onClick={() => setShowInviteForm(!showInviteForm)}
             className="p-4 h-auto flex flex-col space-y-2 bg-cyber-purple/20 border-2 border-cyber-purple hover:bg-cyber-purple/30 transition-all duration-300"
             data-testid="challenge-players-button"
           >
             <Swords className="h-6 w-6 text-cyber-purple" />
-            <span className="font-orbitron font-semibold text-cyber-purple">Challenge Player</span>
+            <span className="font-orbitron font-semibold text-cyber-purple">Invite User</span>
           </Button>
           
           <Button
@@ -192,17 +225,17 @@ export default function PlayerChallenge() {
           </Button>
         </div>
 
-        {/* Challenge Form */}
-        {showChallengeForm && (
+        {/* Invitation Form */}
+        {showInviteForm && (
           <div className="p-4 rounded-xl bg-cyber-purple/10 border border-cyber-purple/30 space-y-4" data-testid="challenge-form">
             <h4 className="font-semibold text-cyber-purple flex items-center">
               <MessageCircle className="mr-2 h-4 w-4" />
-              Challenge Message (Optional)
+              Invitation Message (Optional)
             </h4>
             <Textarea
-              placeholder="Add a challenge message..."
-              value={challengeMessage}
-              onChange={(e) => setChallengeMessage(e.target.value)}
+              placeholder="Add an invitation message..."
+              value={inviteMessage}
+              onChange={(e) => setInviteMessage(e.target.value)}
               className="bg-space-gray border-gray-600 text-white"
               data-testid="challenge-message-input"
             />
@@ -217,7 +250,7 @@ export default function PlayerChallenge() {
               Partner Request Details
             </h4>
             <Textarea
-              placeholder="Looking for a doubles partner..."
+              placeholder="Looking for a room sharing partner..."
               value={partnerMessage}
               onChange={(e) => setPartnerMessage(e.target.value)}
               className="bg-space-gray border-gray-600 text-white"
@@ -237,61 +270,61 @@ export default function PlayerChallenge() {
               ) : (
                 <>
                   <Users className="mr-2 h-4 w-4" />
-                  Post Partner Request
+                  Post Room Share Request
                 </>
               )}
             </Button>
           </div>
         )}
 
-        {/* Available Players */}
-        {showChallengeForm && availablePlayers && (
+        {/* Available Users */}
+        {showInviteForm && availableUsers && (
           <div className="space-y-4">
-            <h4 className="font-semibold text-cyber-purple">Available Players</h4>
+            <h4 className="font-semibold text-cyber-purple">Available Users</h4>
             <div className="grid grid-cols-1 gap-3 max-h-64 overflow-y-auto">
-              {availablePlayers
-                .filter((player: any) => player.id !== user?.id)
+              {availableUsers
+                .filter((user_item: any) => user_item.id !== user?.id)
                 .slice(0, 10)
-                .map((player: any) => {
-                  const winRate = player.gamesPlayed > 0 ? Math.round((player.wins / player.gamesPlayed) * 100) : 0;
+                .map((user_item: any) => {
+                  const shareRate = user_item.totalBookings > 0 ? Math.round((user_item.sharedBookings / user_item.totalBookings) * 100) : 0;
                   
                   return (
                     <div 
-                      key={player.id} 
+                      key={user_item.id} 
                       className="card-3d bg-space-gray rounded-xl p-4 hover:bg-gray-700/50 transition-all duration-300 cursor-pointer"
-                      data-testid={`challenge-player-${player.id}`}
+                      data-testid={`invite-user-${user_item.id}`}
                     >
                       <div className="flex items-center space-x-4">
-                        {player.profileImageUrl && (
+                        {user_item.profileImageUrl && (
                           <img 
-                            src={player.profileImageUrl} 
-                            alt="Player avatar" 
+                            src={user_item.profileImageUrl} 
+                            alt="User avatar" 
                             className="w-12 h-12 rounded-full ring-2 ring-neon-orange object-cover" 
                           />
                         )}
                         <div className="flex-1">
                           <h3 className="font-semibold text-neon-orange">
-                            {player.firstName || player.email || 'Player'}
+                            {user_item.firstName || user_item.email || 'User'}
                           </h3>
                           <div className="flex items-center space-x-4 text-xs text-gray-400">
                             <span className="flex items-center">
                               <CheckCircle className="h-3 w-3 text-neon-green mr-1" />
-                              {player.wins}W
+                              {user_item.totalBookings || 0} bookings
                             </span>
                             <span className="flex items-center">
-                              <X className="h-3 w-3 text-red-400 mr-1" />
-                              {player.losses}L
+                              <Users className="h-3 w-3 text-electric-blue mr-1" />
+                              {user_item.sharedBookings || 0} shared
                             </span>
-                            <span className="text-electric-blue">{player.points} pts</span>
-                            <span className="text-cyber-purple">{winRate}%</span>
+                            <span className="text-electric-blue">{user_item.points} pts</span>
+                            <span className="text-cyber-purple">{shareRate}%</span>
                           </div>
                         </div>
                         <Button
-                          onClick={() => handleChallengePlayer(player.id)}
-                          disabled={createChallengeMutation.isPending}
+                          onClick={() => handleInviteUser(user_item.id)}
+                          disabled={createInvitationMutation.isPending}
                           size="sm"
                           className="px-3 py-1 bg-cyber-purple/20 border border-cyber-purple hover:bg-cyber-purple/40 text-cyber-purple font-semibold"
-                          data-testid={`challenge-button-${player.id}`}
+                          data-testid={`invite-button-${user_item.id}`}
                         >
                           <Swords className="h-4 w-4" />
                         </Button>
@@ -314,9 +347,9 @@ export default function PlayerChallenge() {
               {partnerRequests.slice(0, 5).map((request: any) => (
                 <div key={request.id} className="p-3 rounded-xl bg-neon-green/10 border border-neon-green/30" data-testid={`partner-request-${request.id}`}>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-semibold text-neon-green">Player Looking for Partner</span>
+                    <span className="font-semibold text-neon-green">User Looking for Room Share</span>
                     <Badge variant="secondary" className="bg-neon-green/20 text-neon-green">
-                      {request.gameType.toUpperCase()}
+                      {request.roomType?.toUpperCase() || 'SHARED'}
                     </Badge>
                   </div>
                   {request.message && (
@@ -332,7 +365,7 @@ export default function PlayerChallenge() {
                       className="px-3 py-1 bg-neon-green/20 border border-neon-green hover:bg-neon-green/30 text-neon-green font-semibold text-xs"
                       data-testid={`partner-with-button-${request.id}`}
                     >
-                      Partner Up
+                      Share Room
                     </Button>
                   </div>
                 </div>
@@ -341,49 +374,49 @@ export default function PlayerChallenge() {
           </div>
         )}
 
-        {/* User's Challenges */}
-        {userChallenges && userChallenges.length > 0 && (
+        {/* User's Invitations */}
+        {userInvitations && userInvitations.length > 0 && (
           <div className="space-y-4">
-            <h4 className="font-semibold text-electric-blue">Your Challenges</h4>
+            <h4 className="font-semibold text-electric-blue">Your Invitations</h4>
             <div className="space-y-3">
-              {userChallenges.slice(0, 5).map((challenge: any) => (
-                <div key={challenge.id} className="p-3 rounded-xl bg-electric-blue/10 border border-electric-blue/30" data-testid={`user-challenge-${challenge.id}`}>
+              {userInvitations.slice(0, 5).map((invitation: any) => (
+                <div key={invitation.id} className="p-3 rounded-xl bg-electric-blue/10 border border-electric-blue/30" data-testid={`user-invitation-${invitation.id}`}>
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold text-electric-blue">
-                      {challenge.challengerId === user?.id ? 'Challenge Sent' : 'Challenge Received'}
+                      {invitation.inviterId === user?.id ? 'Invitation Sent' : 'Invitation Received'}
                     </span>
                     <Badge 
-                      variant={challenge.status === 'pending' ? 'secondary' : challenge.status === 'accepted' ? 'default' : 'destructive'}
+                      variant={invitation.status === 'pending' ? 'secondary' : invitation.status === 'accepted' ? 'default' : 'destructive'}
                       className="text-xs"
                     >
-                      {challenge.status.toUpperCase()}
+                      {invitation.status.toUpperCase()}
                     </Badge>
                   </div>
-                  {challenge.message && (
-                    <p className="text-sm text-gray-300 mb-2">{challenge.message}</p>
+                  {invitation.message && (
+                    <p className="text-sm text-gray-300 mb-2">{invitation.message}</p>
                   )}
                   <div className="flex items-center justify-between text-xs text-gray-400">
                     <span className="flex items-center">
                       <Clock className="h-3 w-3 mr-1" />
-                      {new Date(challenge.createdAt).toLocaleDateString()}
+                      {new Date(invitation.createdAt).toLocaleDateString()}
                     </span>
-                    {challenge.challengedId === user?.id && challenge.status === 'pending' && (
+                    {invitation.invitedId === user?.id && invitation.status === 'pending' && (
                       <div className="space-x-2">
                         <Button
-                          onClick={() => handleChallengeResponse(challenge.id, 'accepted')}
-                          disabled={respondToChallengeMutation.isPending}
+                          onClick={() => handleInvitationResponse(invitation.id, 'accepted')}
+                          disabled={respondToInvitationMutation.isPending}
                           size="sm"
                           className="px-2 py-1 bg-neon-green/20 border border-neon-green hover:bg-neon-green/30 text-neon-green font-semibold text-xs"
-                          data-testid={`accept-challenge-${challenge.id}`}
+                          data-testid={`accept-invitation-${invitation.id}`}
                         >
                           Accept
                         </Button>
                         <Button
-                          onClick={() => handleChallengeResponse(challenge.id, 'declined')}
-                          disabled={respondToChallengeMutation.isPending}
+                          onClick={() => handleInvitationResponse(invitation.id, 'declined')}
+                          disabled={respondToInvitationMutation.isPending}
                           size="sm"
                           className="px-2 py-1 bg-red-500/20 border border-red-500 hover:bg-red-500/30 text-red-400 font-semibold text-xs"
-                          data-testid={`decline-challenge-${challenge.id}`}
+                          data-testid={`decline-invitation-${invitation.id}`}
                         >
                           Decline
                         </Button>
@@ -397,11 +430,11 @@ export default function PlayerChallenge() {
         )}
 
         {/* Empty States */}
-        {!userChallenges?.length && !partnerRequests?.length && !showChallengeForm && !showPartnerForm && (
+        {!userInvitations?.length && !partnerRequests?.length && !showInviteForm && !showPartnerForm && (
           <div className="text-center py-8 text-gray-400">
-            <Swords className="h-12 w-12 mx-auto mb-4 text-gray-600" />
-            <p className="mb-2">No active challenges or partner requests</p>
-            <p className="text-sm">Challenge other players or find a doubles partner to get started!</p>
+            <Users className="h-12 w-12 mx-auto mb-4 text-gray-600" />
+            <p className="mb-2">No active invitations or room share requests</p>
+            <p className="text-sm">Invite other users or find a room sharing partner to get started!</p>
           </div>
         )}
       </CardContent>
