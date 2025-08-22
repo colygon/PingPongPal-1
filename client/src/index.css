@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(210, 25%, 98%);
+  --foreground: hsl(210, 25%, 7.8431%);
+  --card: hsl(180, 6.6667%, 97.0588%);
+  --card-foreground: hsl(210, 25%, 7.8431%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 25%, 7.8431%);
+  --primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 25%, 7.8431%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(240, 1.9608%, 90%);
+  --muted-foreground: hsl(210, 25%, 7.8431%);
+  --accent: hsl(211.5789, 51.3514%, 92.7451%);
+  --accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(201.4286, 30.4348%, 90.9804%);
+  --input: hsl(200, 23.0769%, 97.4510%);
+  --ring: hsl(202.8169, 89.1213%, 53.1373%);
+  --chart-1: hsl(203.8863, 88.2845%, 53.1373%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(180, 6.6667%, 97.0588%);
+  --sidebar-foreground: hsl(210, 25%, 7.8431%);
+  --sidebar-primary: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(211.5789, 51.3514%, 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863, 88.2845%, 53.1373%);
+  --sidebar-border: hsl(205.0000, 25.0000%, 90.5882%);
+  --sidebar-ring: hsl(202.8169, 89.1213%, 53.1373%);
+  
+  /* Retro Gaming Color Palette */
+  --neon-orange: hsl(18, 100%, 60%);
+  --electric-blue: hsl(194, 100%, 56%);
+  --neon-green: hsl(102, 100%, 56%);
+  --cyber-purple: hsl(274, 72%, 58%);
+  --dark-navy: hsl(216, 50%, 16%);
+  --space-gray: hsl(216, 33%, 20%);
+  
+  --font-sans: "Inter", sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: "Fira Code", monospace;
+  --font-orbitron: "Orbitron", monospace;
+  --radius: 1.3rem;
+  
+  /* 3D and Animation Variables */
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05), 0px 1px 2px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05), 0px 1px 2px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05), 0px 2px 4px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05), 0px 4px 6px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05), 0px 8px 10px -1px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169, 89.1213%, 53.1373%, 0.05);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(216, 50%, 16%);
+  --foreground: hsl(0, 0%, 95%);
+  --card: hsl(216, 33%, 20%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(216, 50%, 16%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(194, 100%, 56%);
+  --primary-foreground: hsl(216, 50%, 16%);
+  --secondary: hsl(216, 33%, 25%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --muted: hsl(216, 33%, 25%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --accent: hsl(216, 33%, 25%);
+  --accent-foreground: hsl(194, 100%, 56%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(216, 33%, 25%);
+  --input: hsl(216, 33%, 25%);
+  --ring: hsl(194, 100%, 56%);
+  --chart-1: hsl(194, 100%, 56%);
+  --chart-2: hsl(102, 100%, 56%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(216, 33%, 20%);
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(194, 100%, 56%);
+  --sidebar-primary-foreground: hsl(216, 50%, 16%);
+  --sidebar-accent: hsl(216, 33%, 25%);
+  --sidebar-accent-foreground: hsl(194, 100%, 56%);
+  --sidebar-border: hsl(216, 33%, 25%);
+  --sidebar-ring: hsl(194, 100%, 56%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-gradient-to-br from-dark-navy via-space-gray to-dark-navy text-white;
+    background-attachment: fixed;
+  }
+}
+
+/* Retro Gaming Styles */
+.gradient-bg {
+  background: linear-gradient(135deg, var(--dark-navy) 0%, var(--space-gray) 100%);
+}
+
+.neon-border {
+  border: 2px solid var(--electric-blue);
+  box-shadow: 
+    0 0 20px hsla(194, 100%, 56%, 0.3), 
+    inset 0 0 20px hsla(194, 100%, 56%, 0.1);
+  border-radius: 1rem;
+}
+
+.card-3d {
+  transform: perspective(1000px) rotateY(2deg) rotateX(2deg);
+  transition: all 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card-3d:hover {
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(-5px);
+  box-shadow: 0 10px 30px hsla(194, 100%, 56%, 0.2);
+}
+
+.glass-effect {
+  background: hsla(0, 0%, 100%, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid hsla(0, 0%, 100%, 0.1);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 1.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+@keyframes glow {
+  from { 
+    box-shadow: 
+      0 0 5px var(--neon-orange), 
+      0 0 10px var(--neon-orange), 
+      0 0 15px var(--neon-orange);
+  }
+  to { 
+    box-shadow: 
+      0 0 10px var(--neon-orange), 
+      0 0 20px var(--neon-orange), 
+      0 0 30px var(--neon-orange);
+  }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { 
+    text-shadow: 
+      0 0 5px currentColor, 
+      0 0 10px currentColor; 
+  }
+  50% { 
+    text-shadow: 
+      0 0 10px currentColor, 
+      0 0 20px currentColor, 
+      0 0 30px currentColor; 
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--space-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--electric-blue), var(--neon-orange));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, var(--neon-green), var(--cyber-purple));
+}
+
+/* Custom Button Animations */
+.button-neon {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-neon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsla(194, 100%, 56%, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.button-neon:hover::before {
+  left: 100%;
+}
+
+/* Leaderboard Specific Styles */
+.leaderboard-row {
+  background: linear-gradient(90deg, hsla(194, 100%, 56%, 0.1) 0%, hsla(18, 100%, 60%, 0.1) 100%);
+  transition: all 0.3s ease;
+}
+
+.leaderboard-row:hover {
+  background: linear-gradient(90deg, hsla(194, 100%, 56%, 0.2) 0%, hsla(18, 100%, 60%, 0.2) 100%);
+  transform: translateX(5px);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .card-3d {
+    transform: none;
+  }
+  
+  .card-3d:hover {
+    transform: scale(1.02);
+  }
+  
+  .neon-border {
+    border-width: 1px;
+    box-shadow: 0 0 10px hsla(194, 100%, 56%, 0.2);
+  }
+}
+
+/* Font Face Declarations */
+.font-orbitron {
+  font-family: "Orbitron", monospace;
+  font-weight: 400;
+}
+
+.font-orbitron.font-bold {
+  font-weight: 700;
+}
+
+.font-orbitron.font-black {
+  font-weight: 900;
+}
+
+/* Loading Animations */
+.loading-ping-pong {
+  animation: ping-pong 1s ease-in-out infinite;
+}
+
+@keyframes ping-pong {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(10px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-10px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(5px) rotate(270deg);
+  }
+}
+
+/* Input and Form Styling */
+.form-input-neon {
+  background: var(--space-gray);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+}
+
+.form-input-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  background: linear-gradient(45deg, var(--electric-blue), var(--neon-orange));
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.form-input-neon:focus::before {
+  background: linear-gradient(45deg, var(--neon-green), var(--cyber-purple));
+}
