@@ -98,7 +98,7 @@ export default function Landing() {
               Ready to Enter the Arena?
             </h3>
             <p className="text-gray-300 mb-6">
-              Join the community of ping-pong champions and start your journey to the top of the leaderboard!
+              Join the community of collaborators and start your journey to the top of the leaderboard!
             </p>
             <Button
               onClick={() => window.location.href = '/api/login'}
