@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertBookingSchema, insertMatchSchema, insertChallengeSchema, insertPartnerRequestSchema, insertEventBlockSchema } from "@shared/schema";
+import { insertBookingSchema, insertMatchSchema, insertChallengeSchema, insertCoworkerRequestSchema, insertEventBlockSchema } from "@shared/schema";
 import { z } from "zod";
 import QRCode from 'qrcode';
 
@@ -129,7 +129,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const matchData = insertMatchSchema.parse(req.body);
       
       // Calculate points based on score difference
-      const scoreDiff = matchData.winnerScore - matchData.loserScore;
+      const scoreDiff = (matchData.winnerScore || 0) - (matchData.loserScore || 0);
       const pointsAwarded = Math.max(10, Math.min(50, 25 + (scoreDiff * 2)));
       
       const match = await storage.createMatch({ ...matchData, pointsAwarded });
@@ -242,44 +242,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Partner request routes
-  app.post('/api/partner-requests', isAuthenticated, async (req: any, res) => {
+  // Coworker request routes
+  app.post('/api/coworker-requests', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const requestData = insertPartnerRequestSchema.parse({ ...req.body, requesterId: userId });
+      const requestData = insertCoworkerRequestSchema.parse({ ...req.body, requesterId: userId });
       
-      const request = await storage.createPartnerRequest(requestData);
+      const request = await storage.createCoworkerRequest(requestData);
       
-      broadcast({ type: 'partner_request_created', request });
+      broadcast({ type: 'coworker_request_created', request });
       
       res.json(request);
     } catch (error) {
-      console.error("Error creating partner request:", error);
-      res.status(400).json({ message: "Failed to create partner request" });
+      console.error("Error creating coworker request:", error);
+      res.status(400).json({ message: "Failed to create coworker request" });
     }
   });
 
-  app.get('/api/partner-requests', async (req, res) => {
+  app.get('/api/coworker-requests', async (req, res) => {
     try {
-      const requests = await storage.getActivePartnerRequests();
+      const requests = await storage.getActiveCoworkerRequests();
       res.json(requests);
     } catch (error) {
-      console.error("Error fetching partner requests:", error);
-      res.status(500).json({ message: "Failed to fetch partner requests" });
+      console.error("Error fetching coworker requests:", error);
+      res.status(500).json({ message: "Failed to fetch coworker requests" });
     }
   });
 
-  app.post('/api/partner-requests/:id/deactivate', isAuthenticated, async (req, res) => {
+  app.post('/api/coworker-requests/:id/deactivate', isAuthenticated, async (req, res) => {
     try {
       const { id } = req.params;
       
-      await storage.deactivatePartnerRequest(id);
+      await storage.deactivateCoworkerRequest(id);
       
-      broadcast({ type: 'partner_request_deactivated', requestId: id });
+      broadcast({ type: 'coworker_request_deactivated', requestId: id });
       
       res.json({ success: true });
     } catch (error) {
-      console.error("Error deactivating partner request:", error);
+      console.error("Error deactivating coworker request:", error);
       res.status(500).json({ message: "Failed to deactivate request" });
     }
   });

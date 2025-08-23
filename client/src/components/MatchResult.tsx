@@ -20,8 +20,8 @@ export default function MatchResult() {
   const [winnerScore, setWinnerScore] = useState('');
   const [loserScore, setLoserScore] = useState('');
   const [opponentId, setOpponentId] = useState('');
-  const [partnerId, setPartnerId] = useState('');
-  const [opponentPartnerId, setOpponentPartnerId] = useState('');
+  const [coworkerId, setCoworkerId] = useState('');
+  const [opponentCoworkerId, setOpponentCoworkerId] = useState('');
   const [isWinner, setIsWinner] = useState<boolean>(true);
 
   // Fetch available players for opponent selection
@@ -52,8 +52,8 @@ export default function MatchResult() {
       setWinnerScore('');
       setLoserScore('');
       setOpponentId('');
-      setPartnerId('');
-      setOpponentPartnerId('');
+      setCoworkerId('');
+      setOpponentCoworkerId('');
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -164,8 +164,8 @@ export default function MatchResult() {
       loserId: loser,
       winnerScore: finalWinnerScore,
       loserScore: finalLoserScore,
-      winnerPartnerId: gameType === 'doubles' && isWinner ? partnerId : (gameType === 'doubles' && !isWinner ? opponentPartnerId : null),
-      loserPartnerId: gameType === 'doubles' && !isWinner ? partnerId : (gameType === 'doubles' && isWinner ? opponentPartnerId : null),
+      winnerCoworkerId: gameType === 'doubles' && isWinner ? coworkerId : (gameType === 'doubles' && !isWinner ? opponentCoworkerId : null),
+      loserCoworkerId: gameType === 'doubles' && !isWinner ? coworkerId : (gameType === 'doubles' && isWinner ? opponentCoworkerId : null),
     };
 
     submitMatchMutation.mutate(matchData);
@@ -284,10 +284,10 @@ export default function MatchResult() {
           {gameType === 'doubles' && (
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-300 mb-2">Your Partner</label>
-                <Select value={partnerId} onValueChange={setPartnerId}>
-                  <SelectTrigger className="bg-space-gray border-gray-600 text-white" data-testid="partner-select">
-                    <SelectValue placeholder="Select partner" />
+                <label className="block text-sm font-semibold text-gray-300 mb-2">Your Coworker</label>
+                <Select value={coworkerId} onValueChange={setCoworkerId}>
+                  <SelectTrigger className="bg-space-gray border-gray-600 text-white" data-testid="coworker-select">
+                    <SelectValue placeholder="Select coworker" />
                   </SelectTrigger>
                   <SelectContent className="bg-space-gray border-gray-600">
                     {availablePlayers
@@ -302,14 +302,14 @@ export default function MatchResult() {
               </div>
               
               <div>
-                <label className="block text-sm font-semibold text-gray-300 mb-2">Opponent's Partner</label>
-                <Select value={opponentPartnerId} onValueChange={setOpponentPartnerId}>
-                  <SelectTrigger className="bg-space-gray border-gray-600 text-white" data-testid="opponent-partner-select">
-                    <SelectValue placeholder="Select opponent's partner" />
+                <label className="block text-sm font-semibold text-gray-300 mb-2">Opponent's Coworker</label>
+                <Select value={opponentCoworkerId} onValueChange={setOpponentCoworkerId}>
+                  <SelectTrigger className="bg-space-gray border-gray-600 text-white" data-testid="opponent-coworker-select">
+                    <SelectValue placeholder="Select opponent's coworker" />
                   </SelectTrigger>
                   <SelectContent className="bg-space-gray border-gray-600">
                     {availablePlayers
-                      ?.filter((player: any) => player.id !== user?.id && player.id !== opponentId && player.id !== partnerId)
+                      ?.filter((player: any) => player.id !== user?.id && player.id !== opponentId && player.id !== coworkerId)
                       .map((player: any) => (
                         <SelectItem key={player.id} value={player.id}>
                           {player.firstName || player.email}
@@ -397,7 +397,7 @@ export default function MatchResult() {
           <CardContent>
             <div className="space-y-4">
               {pendingMatches
-                .filter((match: any) => match.status === 'pending' && (match.loserId === user?.id || match.loserPartnerId === user?.id))
+                .filter((match: any) => match.status === 'pending' && (match.loserId === user?.id || match.loserCoworkerId === user?.id))
                 .map((match: any) => (
                   <div key={match.id} className="p-4 rounded-xl bg-electric-blue/10 border border-electric-blue/30" data-testid={`pending-match-${match.id}`}>
                     <div className="flex items-center justify-between mb-3">

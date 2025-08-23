@@ -308,9 +308,9 @@ export default function Profile() {
                             {new Date(booking.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                           </span>
                         </div>
-                        {booking.partnerId && (
+                        {booking.coworkerId && (
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Partner:</span>
+                            <span className="text-gray-400">Coworker:</span>
                             <span className="font-semibold text-neon-green">Confirmed</span>
                           </div>
                         )}

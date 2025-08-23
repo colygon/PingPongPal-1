@@ -3,7 +3,7 @@ import {
   bookings,
   matches,
   challenges,
-  partnerRequests,
+  coworkerRequests,
   eventBlocks,
   type User,
   type UpsertUser,
@@ -13,8 +13,8 @@ import {
   type InsertMatch,
   type Challenge,
   type InsertChallenge,
-  type PartnerRequest,
-  type InsertPartnerRequest,
+  type CoworkerRequest,
+  type InsertCoworkerRequest,
   type EventBlock,
   type InsertEventBlock,
 } from "@shared/schema";
@@ -44,10 +44,10 @@ export interface IStorage {
   getChallengesByUser(userId: string): Promise<Challenge[]>;
   respondToChallenge(challengeId: string, status: 'accepted' | 'declined'): Promise<void>;
   
-  // Partner request operations
-  createPartnerRequest(request: InsertPartnerRequest): Promise<PartnerRequest>;
-  getActivePartnerRequests(): Promise<PartnerRequest[]>;
-  deactivatePartnerRequest(id: string): Promise<void>;
+  // Coworker request operations
+  createCoworkerRequest(request: InsertCoworkerRequest): Promise<CoworkerRequest>;
+  getActiveCoworkerRequests(): Promise<CoworkerRequest[]>;
+  deactivateCoworkerRequest(id: string): Promise<void>;
   
   // Leaderboard operations
   getLeaderboard(limit?: number): Promise<User[]>;
@@ -143,7 +143,7 @@ export class DatabaseStorage implements IStorage {
       .from(matches)
       .where(eq(matches.id, matchId));
 
-    if (match && (match.loserId === approverId || match.loserPartnerId === approverId)) {
+    if (match && (match.loserId === approverId || match.loserCoworkerId === approverId)) {
       await db
         .update(matches)
         .set({ 
@@ -158,11 +158,11 @@ export class DatabaseStorage implements IStorage {
         await this.updateUserStats(match.loserId, false, 0);
       }
 
-      if (match.winnerPartnerId) {
-        await this.updateUserStats(match.winnerPartnerId, true, match.pointsAwarded || 0);
+      if (match.winnerCoworkerId) {
+        await this.updateUserStats(match.winnerCoworkerId, true, match.pointsAwarded || 0);
       }
-      if (match.loserPartnerId) {
-        await this.updateUserStats(match.loserPartnerId, false, 0);
+      if (match.loserCoworkerId) {
+        await this.updateUserStats(match.loserCoworkerId, false, 0);
       }
     }
   }
@@ -195,25 +195,25 @@ export class DatabaseStorage implements IStorage {
       .where(eq(challenges.id, challengeId));
   }
 
-  // Partner request operations
-  async createPartnerRequest(request: InsertPartnerRequest): Promise<PartnerRequest> {
-    const [newRequest] = await db.insert(partnerRequests).values(request).returning();
+  // Coworker request operations
+  async createCoworkerRequest(request: InsertCoworkerRequest): Promise<CoworkerRequest> {
+    const [newRequest] = await db.insert(coworkerRequests).values(request).returning();
     return newRequest;
   }
 
-  async getActivePartnerRequests(): Promise<PartnerRequest[]> {
+  async getActiveCoworkerRequests(): Promise<CoworkerRequest[]> {
     return await db
       .select()
-      .from(partnerRequests)
-      .where(eq(partnerRequests.isActive, true))
-      .orderBy(desc(partnerRequests.createdAt));
+      .from(coworkerRequests)
+      .where(eq(coworkerRequests.isActive, true))
+      .orderBy(desc(coworkerRequests.createdAt));
   }
 
-  async deactivatePartnerRequest(id: string): Promise<void> {
+  async deactivateCoworkerRequest(id: string): Promise<void> {
     await db
-      .update(partnerRequests)
+      .update(coworkerRequests)
       .set({ isActive: false })
-      .where(eq(partnerRequests.id, id));
+      .where(eq(coworkerRequests.id, id));
   }
 
   // Leaderboard operations

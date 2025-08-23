@@ -58,7 +58,7 @@ export const bookings = pgTable("bookings", {
   startTime: timestamp("start_time").notNull(),
   endTime: timestamp("end_time").notNull(),
   status: bookingStatusEnum("status").default('active'),
-  partnerId: varchar("partner_id").references(() => users.id),
+  coworkerId: varchar("coworker_id").references(() => users.id),
   opponents: text("opponents").array(), // For shared rooms
   qrCode: varchar("qr_code"),
   createdAt: timestamp("created_at").defaultNow(),
@@ -75,8 +75,8 @@ export const matches = pgTable("matches", {
   loserScore: integer("loser_score").notNull().default(0),
   pointsAwarded: integer("points_awarded").default(0),
   status: matchStatusEnum("status").default('pending'),
-  winnerPartnerId: varchar("winner_partner_id").references(() => users.id), // For shared rooms
-  loserPartnerId: varchar("loser_partner_id").references(() => users.id),
+  winnerCoworkerId: varchar("winner_coworker_id").references(() => users.id), // For shared rooms
+  loserCoworkerId: varchar("loser_coworker_id").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow(),
   approvedAt: timestamp("approved_at"),
 });
@@ -94,7 +94,7 @@ export const challenges = pgTable("challenges", {
 });
 
 // Room sharing requests
-export const partnerRequests = pgTable("partner_requests", {
+export const coworkerRequests = pgTable("coworker_requests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   requesterId: varchar("requester_id").notNull().references(() => users.id),
   gameType: gameTypeEnum("game_type").default('shared'),
@@ -121,7 +121,7 @@ export const usersRelations = relations(users, ({ many }) => ({
   lostMatches: many(matches, { relationName: "loser" }),
   sentChallenges: many(challenges, { relationName: "challenger" }),
   receivedChallenges: many(challenges, { relationName: "challenged" }),
-  partnerRequests: many(partnerRequests),
+  coworkerRequests: many(coworkerRequests),
 }));
 
 export const bookingsRelations = relations(bookings, ({ one, many }) => ({
@@ -129,8 +129,8 @@ export const bookingsRelations = relations(bookings, ({ one, many }) => ({
     fields: [bookings.userId],
     references: [users.id],
   }),
-  partner: one(users, {
-    fields: [bookings.partnerId],
+  coworker: one(users, {
+    fields: [bookings.coworkerId],
     references: [users.id],
   }),
   matches: many(matches),
@@ -151,12 +151,12 @@ export const matchesRelations = relations(matches, ({ one }) => ({
     references: [users.id],
     relationName: "loser",
   }),
-  winnerPartner: one(users, {
-    fields: [matches.winnerPartnerId],
+  winnerCoworker: one(users, {
+    fields: [matches.winnerCoworkerId],
     references: [users.id],
   }),
-  loserPartner: one(users, {
-    fields: [matches.loserPartnerId],
+  loserCoworker: one(users, {
+    fields: [matches.loserCoworkerId],
     references: [users.id],
   }),
 }));
@@ -174,9 +174,9 @@ export const challengesRelations = relations(challenges, ({ one }) => ({
   }),
 }));
 
-export const partnerRequestsRelations = relations(partnerRequests, ({ one }) => ({
+export const coworkerRequestsRelations = relations(coworkerRequests, ({ one }) => ({
   requester: one(users, {
-    fields: [partnerRequests.requesterId],
+    fields: [coworkerRequests.requesterId],
     references: [users.id],
   }),
 }));
@@ -210,7 +210,7 @@ export const insertChallengeSchema = createInsertSchema(challenges).omit({
   createdAt: true,
 });
 
-export const insertPartnerRequestSchema = createInsertSchema(partnerRequests).omit({
+export const insertCoworkerRequestSchema = createInsertSchema(coworkerRequests).omit({
   id: true,
   createdAt: true,
 });
@@ -229,7 +229,7 @@ export type InsertMatch = z.infer<typeof insertMatchSchema>;
 export type Match = typeof matches.$inferSelect;
 export type InsertChallenge = z.infer<typeof insertChallengeSchema>;
 export type Challenge = typeof challenges.$inferSelect;
-export type InsertPartnerRequest = z.infer<typeof insertPartnerRequestSchema>;
-export type PartnerRequest = typeof partnerRequests.$inferSelect;
+export type InsertCoworkerRequest = z.infer<typeof insertCoworkerRequestSchema>;
+export type CoworkerRequest = typeof coworkerRequests.$inferSelect;
 export type InsertEventBlock = z.infer<typeof insertEventBlockSchema>;
 export type EventBlock = typeof eventBlocks.$inferSelect;

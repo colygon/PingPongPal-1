@@ -169,11 +169,11 @@ export default function Home() {
             <p className="text-gray-300 text-sm">Invite someone</p>
           </div>
           
-          <div className="card-3d glass-effect rounded-2xl p-6 text-center hover:animate-glow cursor-pointer transition-all duration-300" data-testid="find-partner-card">
+          <div className="card-3d glass-effect rounded-2xl p-6 text-center hover:animate-glow cursor-pointer transition-all duration-300" data-testid="find-coworker-card">
             <div className="w-16 h-16 bg-gradient-to-br from-neon-green to-electric-blue rounded-full mx-auto mb-4 flex items-center justify-center text-2xl">
               <Users className="h-8 w-8" />
             </div>
-            <h3 className="font-orbitron font-bold text-lg mb-2 text-neon-green animate-pulse-neon">Find Partner</h3>
+            <h3 className="font-orbitron font-bold text-lg mb-2 text-neon-green animate-pulse-neon">Find Coworker</h3>
             <p className="text-gray-300 text-sm">Share a room</p>
           </div>
           

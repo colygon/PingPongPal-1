@@ -47,7 +47,7 @@ export default function QRCodeScanner() {
         gameType: 'single',
         startTime: now.toISOString(),
         endTime: endTime.toISOString(),
-        partnerId: null,
+        coworkerId: null,
         opponents: [],
       });
     },

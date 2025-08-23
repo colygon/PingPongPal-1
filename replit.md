@@ -32,7 +32,7 @@ Preferred communication style: Simple, everyday language.
 - **User Management**: Automatic user creation/update on authentication
 
 ### Database Schema
-- **Core Entities**: Users, Bookings, Matches, Challenges, Partner Requests, Event Blocks
+- **Core Entities**: Users, Bookings, Matches, Challenges, Coworker Requests, Event Blocks
 - **Game Types**: Singles and doubles support
 - **Match System**: Approval-based match results with dispute handling
 - **Booking System**: Time-slot based table reservations with conflict detection

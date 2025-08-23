@@ -16,9 +16,9 @@ export default function PlayerChallenge() {
   const queryClient = useQueryClient();
   const { user } = useAuth();
   const [showInviteForm, setShowInviteForm] = useState(false);
-  const [showPartnerForm, setShowPartnerForm] = useState(false);
+  const [showCoworkerForm, setShowCoworkerForm] = useState(false);
   const [inviteMessage, setInviteMessage] = useState("");
-  const [partnerMessage, setPartnerMessage] = useState("");
+  const [coworkerMessage, setCoworkerMessage] = useState("");
 
   // Fetch available users (mock leaderboard for invitation targets)
   const { data: availableUsers } = useQuery({
@@ -32,9 +32,9 @@ export default function PlayerChallenge() {
     retry: false,
   });
 
-  // Fetch active partner requests
-  const { data: partnerRequests, refetch: refetchPartnerRequests } = useQuery({
-    queryKey: ['/api/partner-requests'],
+  // Fetch active coworker requests
+  const { data: coworkerRequests, refetch: refetchCoworkerRequests } = useQuery({
+    queryKey: ['/api/coworker-requests'],
     retry: false,
   });
 
@@ -73,10 +73,10 @@ export default function PlayerChallenge() {
     },
   });
 
-  // Create partner request mutation
-  const createPartnerRequestMutation = useMutation({
+  // Create coworker request mutation
+  const createCoworkerRequestMutation = useMutation({
     mutationFn: async (requestData: any) => {
-      await apiRequest('POST', '/api/partner-requests', requestData);
+      await apiRequest('POST', '/api/coworker-requests', requestData);
     },
     onSuccess: () => {
       toast({
@@ -84,9 +84,9 @@ export default function PlayerChallenge() {
         description: "Your room sharing request is now visible to other users.",
         variant: "default",
       });
-      refetchPartnerRequests();
-      setShowPartnerForm(false);
-      setPartnerMessage("");
+      refetchCoworkerRequests();
+      setShowCoworkerForm(false);
+      setCoworkerMessage("");
     },
     onError: (error) => {
       if (isUnauthorizedError(error)) {
@@ -151,10 +151,10 @@ export default function PlayerChallenge() {
     });
   };
 
-  const handleCreatePartnerRequest = () => {
-    createPartnerRequestMutation.mutate({
+  const handleCreateCoworkerRequest = () => {
+    createCoworkerRequestMutation.mutate({
       roomType: 'shared',
-      message: partnerMessage,
+      message: coworkerMessage,
     });
   };
 
@@ -216,12 +216,12 @@ export default function PlayerChallenge() {
           </Button>
           
           <Button
-            onClick={() => setShowPartnerForm(!showPartnerForm)}
+            onClick={() => setShowCoworkerForm(!showCoworkerForm)}
             className="p-4 h-auto flex flex-col space-y-2 bg-neon-green/20 border-2 border-neon-green hover:bg-neon-green/30 transition-all duration-300"
-            data-testid="find-partner-button"
+            data-testid="find-coworker-button"
           >
             <Users className="h-6 w-6 text-neon-green" />
-            <span className="font-orbitron font-semibold text-neon-green">Find Partner</span>
+            <span className="font-orbitron font-semibold text-neon-green">Find Coworker</span>
           </Button>
         </div>
 
@@ -242,27 +242,27 @@ export default function PlayerChallenge() {
           </div>
         )}
 
-        {/* Partner Request Form */}
-        {showPartnerForm && (
-          <div className="p-4 rounded-xl bg-neon-green/10 border border-neon-green/30 space-y-4" data-testid="partner-form">
+        {/* Coworker Request Form */}
+        {showCoworkerForm && (
+          <div className="p-4 rounded-xl bg-neon-green/10 border border-neon-green/30 space-y-4" data-testid="coworker-form">
             <h4 className="font-semibold text-neon-green flex items-center">
               <MessageCircle className="mr-2 h-4 w-4" />
-              Partner Request Details
+              Coworker Request Details
             </h4>
             <Textarea
-              placeholder="Looking for a room sharing partner..."
-              value={partnerMessage}
-              onChange={(e) => setPartnerMessage(e.target.value)}
+              placeholder="Looking for a room sharing coworker..."
+              value={coworkerMessage}
+              onChange={(e) => setCoworkerMessage(e.target.value)}
               className="bg-space-gray border-gray-600 text-white"
-              data-testid="partner-message-input"
+              data-testid="coworker-message-input"
             />
             <Button
-              onClick={handleCreatePartnerRequest}
-              disabled={createPartnerRequestMutation.isPending}
+              onClick={handleCreateCoworkerRequest}
+              disabled={createCoworkerRequestMutation.isPending}
               className="w-full bg-neon-green/20 border border-neon-green hover:bg-neon-green/30 text-neon-green font-semibold"
-              data-testid="post-partner-request-button"
+              data-testid="post-coworker-request-button"
             >
-              {createPartnerRequestMutation.isPending ? (
+              {createCoworkerRequestMutation.isPending ? (
                 <div className="flex items-center space-x-2">
                   <div className="animate-spin w-4 h-4 border-2 border-neon-green border-t-transparent rounded-full"></div>
                   <span>Posting...</span>
@@ -336,16 +336,16 @@ export default function PlayerChallenge() {
           </div>
         )}
 
-        {/* Active Partner Requests */}
-        {partnerRequests && partnerRequests.length > 0 && (
+        {/* Active Coworker Requests */}
+        {coworkerRequests && coworkerRequests.length > 0 && (
           <div className="space-y-4">
             <h4 className="font-semibold text-neon-green flex items-center">
               <Users className="mr-2 h-4 w-4" />
-              Looking for Partners
+              Looking for Coworkers
             </h4>
             <div className="space-y-3">
-              {partnerRequests.slice(0, 5).map((request: any) => (
-                <div key={request.id} className="p-3 rounded-xl bg-neon-green/10 border border-neon-green/30" data-testid={`partner-request-${request.id}`}>
+              {coworkerRequests.slice(0, 5).map((request: any) => (
+                <div key={request.id} className="p-3 rounded-xl bg-neon-green/10 border border-neon-green/30" data-testid={`coworker-request-${request.id}`}>
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-semibold text-neon-green">User Looking for Room Share</span>
                     <Badge variant="secondary" className="bg-neon-green/20 text-neon-green">
@@ -363,7 +363,7 @@ export default function PlayerChallenge() {
                     <Button 
                       size="sm"
                       className="px-3 py-1 bg-neon-green/20 border border-neon-green hover:bg-neon-green/30 text-neon-green font-semibold text-xs"
-                      data-testid={`partner-with-button-${request.id}`}
+                      data-testid={`coworker-with-button-${request.id}`}
                     >
                       Share Room
                     </Button>
@@ -430,11 +430,11 @@ export default function PlayerChallenge() {
         )}
 
         {/* Empty States */}
-        {!userInvitations?.length && !partnerRequests?.length && !showInviteForm && !showPartnerForm && (
+        {!userInvitations?.length && !coworkerRequests?.length && !showInviteForm && !showCoworkerForm && (
           <div className="text-center py-8 text-gray-400">
             <Users className="h-12 w-12 mx-auto mb-4 text-gray-600" />
             <p className="mb-2">No active invitations or room share requests</p>
-            <p className="text-sm">Invite other users or find a room sharing partner to get started!</p>
+            <p className="text-sm">Invite other users or find a room sharing coworker to get started!</p>
           </div>
         )}
       </CardContent>
