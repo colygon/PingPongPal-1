@@ -138,7 +138,7 @@ export default function Leaderboard() {
           <h2 className="font-orbitron font-bold text-5xl md:text-6xl mb-4 glow-text text-electric-blue" data-testid="page-title">
             LEADERBOARD
           </h2>
-          <p className="text-xl text-gray-300">Champions of the Arena</p>
+          <p className="text-xl text-gray-300">Champions of the Tower</p>
         </div>
 
         {/* Top 3 Podium */}
