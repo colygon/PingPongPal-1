@@ -76,7 +76,7 @@ export default function Landing() {
                 <Trophy className="h-8 w-8 text-white" />
               </div>
               <h3 className="font-orbitron font-bold text-xl text-neon-green mb-2">Live Rankings</h3>
-              <p className="text-gray-300">Real-time leaderboards and tournament management system</p>
+              <p className="text-gray-300">Real-time leaderboards and analytics dashboard</p>
             </CardContent>
           </Card>
 
