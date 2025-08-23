@@ -153,11 +153,13 @@ export class DatabaseStorage implements IStorage {
         .where(eq(matches.id, matchId));
 
       // Update user stats
-      await this.updateUserStats(match.winnerId, true, match.pointsAwarded);
-      await this.updateUserStats(match.loserId, false, 0);
+      await this.updateUserStats(match.winnerId, true, match.pointsAwarded || 0);
+      if (match.loserId) {
+        await this.updateUserStats(match.loserId, false, 0);
+      }
 
       if (match.winnerPartnerId) {
-        await this.updateUserStats(match.winnerPartnerId, true, match.pointsAwarded);
+        await this.updateUserStats(match.winnerPartnerId, true, match.pointsAwarded || 0);
       }
       if (match.loserPartnerId) {
         await this.updateUserStats(match.loserPartnerId, false, 0);
@@ -219,7 +221,7 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(users)
-      .orderBy(desc(users.points), desc(users.wins))
+      .orderBy(desc(users.points), desc(users.totalBookings))
       .limit(limit);
   }
 
@@ -227,16 +229,14 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, userId));
     
     if (user) {
-      const newWinStreak = isWin ? user.winStreak + 1 : 0;
+      const newSharingStreak = isWin ? (user.sharingStreak || 0) + 1 : 0;
       
       await db
         .update(users)
         .set({
-          points: user.points + points,
-          wins: isWin ? user.wins + 1 : user.wins,
-          losses: isWin ? user.losses : user.losses + 1,
-          gamesPlayed: user.gamesPlayed + 1,
-          winStreak: newWinStreak,
+          points: (user.points || 0) + points,
+          meetingsAttended: (user.meetingsAttended || 0) + 1,
+          sharingStreak: newSharingStreak,
           updatedAt: new Date(),
         })
         .where(eq(users.id, userId));
