@@ -98,7 +98,7 @@ export default function Leaderboard() {
               <i className="fas fa-table-tennis text-white text-xl"></i>
             </div>
             <h1 className="font-orbitron font-bold text-2xl bg-gradient-to-r from-neon-orange via-electric-blue to-neon-green bg-clip-text text-transparent">
-              PingPong Arena
+              Frontier Tower
             </h1>
           </div>
           

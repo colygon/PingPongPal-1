@@ -113,7 +113,7 @@ export default function Landing() {
 
       <footer className="border-t border-gray-700 mt-20 py-8">
         <div className="container mx-auto px-4 text-center text-gray-400">
-          <p>&copy; 2024 PingPong Arena. Dominate the table.</p>
+          <p>&copy; 2024 Frontier Tower. Dominate the table.</p>
         </div>
       </footer>
     </div>

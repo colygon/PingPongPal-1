@@ -2,7 +2,7 @@
 
 ## Overview
 
-PingPong Arena is a retro-styled ping-pong booking and analytics dashboard built as a full-stack TypeScript application. The application enables users to book tables, challenge other players, track match results, and maintain leaderboards. It features a modern React frontend with a retro gaming aesthetic, an Express.js backend with PostgreSQL database integration, and real-time updates via WebSockets.
+Frontier Tower is a retro-styled ping-pong booking and analytics dashboard built as a full-stack TypeScript application. The application enables users to book tables, challenge other players, track match results, and maintain leaderboards. It features a modern React frontend with a retro gaming aesthetic, an Express.js backend with PostgreSQL database integration, and real-time updates via WebSockets.
 
 ## User Preferences
 
