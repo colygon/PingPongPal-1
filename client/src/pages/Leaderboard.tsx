@@ -303,7 +303,7 @@ export default function Leaderboard() {
           <Card className="glass-effect border-2 border-electric-blue/30">
             <CardContent className="p-6 text-center">
               <i className="fas fa-table-tennis text-4xl text-electric-blue mb-4"></i>
-              <h3 className="font-orbitron font-bold text-xl text-electric-blue mb-2">Active Arena</h3>
+              <h3 className="font-orbitron font-bold text-xl text-electric-blue mb-2">Active Sessions</h3>
               <p className="text-sm text-gray-300">Live competitive environment</p>
             </CardContent>
           </Card>
